@@ -13,21 +13,26 @@ const easyCalculate = (number: number) => {
   return number + 1;
 };
 
+const parseDigits = (value: string) => {
+  const onlyDigits = value.replace(/[^0-9]/g, "");
+  return onlyDigits === "" ? 0 : Number(onlyDigits);
+};
+
 export const UseHookMemo = () => {
   const [hardNumber, setHardNumber] = useState(1);
   const [easyNumber, setEasyNumber] = useState(1);
-  const [number, setNumber] = useState(0);
+  const [mealCount, setMealCount] = useState(0);
   const [isKorea, setIsKorea] = useState(true);
 
   const hardSum = useMemo(() => hardCalculate(hardNumber), [hardNumber]);
   const easySum = easyCalculate(easyNumber);
-  // const location = isKorea ? "한국" : "외국";
-  const location = useMemo(() => {
-    return {
+
+  const location = useMemo(
+    () => ({
       country: isKorea ? "한국" : "외국",
-    };
-    // country: isKorea ? "한국" : "외국",
-  }, [isKorea]);
+    }),
+    [isKorea],
+  );
 
   useEffect(() => {
     console.log("useEffect 호출");
@@ -40,37 +45,38 @@ export const UseHookMemo = () => {
         type="text"
         inputMode="numeric"
         pattern="[0-9]*"
-        value={hardNumber === 0 ? "" : hardNumber}
-        onChange={(e) => {
-          const next = Number(e.target.value);
-          setHardNumber(Number.isNaN(next) ? 0 : next);
-        }}
+        value={hardNumber === 0 ? "" : hardNumber.toLocaleString("ko-KR")}
+        onChange={(e) => setHardNumber(parseDigits(e.target.value))}
       />
       <span>+ 10000 = {hardSum}</span>
+
       <h3>쉬운 계산기</h3>
       <input
         type="text"
         inputMode="numeric"
         pattern="[0-9]*"
-        value={easyNumber === 0 ? "" : easyNumber}
-        onChange={(e) => {
-          const next2 = Number(e.target.value);
-          setEasyNumber(Number.isNaN(next2) ? 0 : next2);
-        }}
+        value={easyNumber === 0 ? "" : easyNumber.toLocaleString("ko-KR")}
+        onChange={(e) => setEasyNumber(parseDigits(e.target.value))}
       />
       <span>+ 1 = {easySum}</span>
+
       <h2>하루에 몇끼 먹어요?</h2>
       <input
         type="text"
         inputMode="numeric"
         pattern="[0-9]*"
-        value={number === 0 ? "" : number}
-        onChange={(e) => setNumber(Number(e.target.value))}
+        value={mealCount === 0 ? "" : mealCount}
+        onChange={(e) => setMealCount(parseDigits(e.target.value))}
       />
+
       <hr />
       <h2>어느나라에 있어요?</h2>
       <p>나라 : {location.country}</p>
-      <button className="btn" onClick={() => setIsKorea(!isKorea)}>
+      <button
+        type="button"
+        className="btn"
+        onClick={() => setIsKorea((prev) => !prev)}
+      >
         비행기 타자
       </button>
     </div>
