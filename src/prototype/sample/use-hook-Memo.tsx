@@ -37,8 +37,10 @@ export const UseHookMemo = () => {
     <div>
       <h3>어려운 계산기</h3>
       <input
-        type="number"
-        value={hardNumber}
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        value={hardNumber === 0 ? "" : hardNumber}
         onChange={(e) => {
           const next = Number(e.target.value);
           setHardNumber(Number.isNaN(next) ? 0 : next);
@@ -47,8 +49,10 @@ export const UseHookMemo = () => {
       <span>+ 10000 = {hardSum}</span>
       <h3>쉬운 계산기</h3>
       <input
-        type="number"
-        value={easyNumber}
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        value={easyNumber === 0 ? "" : easyNumber}
         onChange={(e) => {
           const next2 = Number(e.target.value);
           setEasyNumber(Number.isNaN(next2) ? 0 : next2);
@@ -57,8 +61,10 @@ export const UseHookMemo = () => {
       <span>+ 1 = {easySum}</span>
       <h2>하루에 몇끼 먹어요?</h2>
       <input
-        type="number"
-        value={number}
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        value={number === 0 ? "" : number}
         onChange={(e) => setNumber(Number(e.target.value))}
       />
       <hr />
