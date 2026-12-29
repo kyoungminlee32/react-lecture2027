@@ -27,6 +27,8 @@ $mobile-breakpoint: 768px;
   padding: 2rem 2rem 13rem;
   font-size: 1.6rem;
   margin-top: 11rem;
+  min-width: 0;
+  box-sizing: border-box;
 
   @include mobile {
     min-height: auto;

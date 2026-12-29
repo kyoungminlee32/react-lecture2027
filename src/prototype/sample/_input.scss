@@ -40,3 +40,8 @@ textarea {
     background-color: var(--input-error-bg, #ffb2b2);
   }
 }
+
+input {
+  max-width: 100%;
+  box-sizing: border-box;
+}
