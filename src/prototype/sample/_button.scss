@@ -1,0 +1,78 @@
+// 색상 및 공통 변수
+$btn-primary: #3b82f6;
+$btn-primary-hover: #2563eb;
+$btn-primary-active: #1d4ed8;
+$btn-text: #ffffff;
+$btn-border: #d1d5db;
+$btn-radius: 8px;
+$btn-transition: all 0.2s ease-in-out;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: $btn-radius;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: $btn-transition;
+  user-select: none;
+
+  // 기본 (Primary) 스타일
+  background-color: $btn-primary;
+  color: $btn-text;
+
+  &:hover:not(:disabled) {
+    background-color: $btn-primary-hover;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba($btn-primary, 0.25);
+  }
+
+  &:active:not(:disabled) {
+    background-color: $btn-primary-active;
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($btn-primary, 0.5);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  // 아웃라인 (Secondary) 변형
+  &--outline {
+    background-color: transparent;
+    color: #374151;
+    border-color: $btn-border;
+
+    &:hover:not(:disabled) {
+      background-color: #f9fafb;
+      border-color: #9ca3af;
+      box-shadow: none;
+    }
+
+    &:active:not(:disabled) {
+      background-color: #f3f4f6;
+    }
+  }
+
+  // 크기 변형
+  &--sm {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  &--lg {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+}

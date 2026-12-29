@@ -1,0 +1,60 @@
+// 공통 테마 믹스인
+@mixin theme-surface($bg: #d3d3d3, $dark-bg: #000000) {
+  background-color: $bg;
+  color: #000000;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &.is-dark {
+    background-color: $dark-bg;
+    color: #ffffff;
+  }
+}
+
+.contextPage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  flex: 1;
+}
+
+.header {
+  @include theme-surface;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+
+  &.is-dark {
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 20px;
+  }
+}
+
+.content {
+  @include theme-surface($bg: #ffffff, $dark-bg: #111827);
+  flex: 1;
+  padding: 24px;
+
+  h1 {
+    margin: 0;
+    font-size: 18px;
+  }
+}
+
+.footer {
+  @include theme-surface;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  &.is-dark {
+    border-top-color: rgba(255, 255, 255, 0.16);
+  }
+}

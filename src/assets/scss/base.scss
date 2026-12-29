@@ -1,0 +1,332 @@
+/* 폰트/루트 변수, 기본 타이포그래피·리셋 등 기초 스타일 */
+
+/* ==========================================
+   1. 웹 폰트 (FONT-FACE)
+   ========================================== */
+// 예: 파일 위치가 src/styles/base.scss 이고 폰트가 src/assets/fonts/ 에 있는 경우
+@font-face {
+  font-family: "Pretendard";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/Pretendard-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Pretendard";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/Pretendard-Medium.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Pretendard";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/Pretendard-SemiBold.otf") format("opentype");
+}
+
+/* ==========================================
+   2. 전역 스타일 & 스크롤 제어
+   ========================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+  -webkit-overflow-scrolling: auto;
+
+  @media (max-width: 346px) {
+    font-size: 60%;
+  }
+
+  @media (max-width: 321px) {
+    font-size: 55%;
+  }
+
+  @media (max-width: 281px) {
+    font-size: 48%;
+  }
+}
+
+html,
+body {
+  overscroll-behavior-y: none !important;
+}
+
+body {
+  --in: 2.4rem;
+  --out: calc(var(--in) * -1);
+  --indent: 0.4rem;
+  --outdent: calc(var(--indent) * -1);
+  --word:
+    "Pretendard", "DroidSans", "Apple SD Gothic Neo", "AppleGothic", sans-serif;
+
+  background-color: var(--bg-root);
+  color: var(--color-root);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  font-family: var(--word);
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: none;
+
+  &.lock {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+  }
+}
+
+.img {
+  width: 100%;
+}
+
+/* ==========================================
+   3. 유틸리티 클래스 (Display & Text)
+   ========================================== */
+.ml-auto {
+  margin-left: auto !important;
+}
+
+.dp-block {
+  display: block !important;
+}
+
+.dp-none {
+  display: none !important;
+}
+
+.dp-inblock {
+  display: inline-block !important;
+}
+
+/* 상태 컬러 클래스 */
+.-success {
+  color: var(--point) !important;
+}
+
+.-error,
+.-error label {
+  color: var(--red) !important;
+}
+
+/* ==========================================
+   4. TYPOGRAPHY
+   ========================================== */
+@mixin heading-edge-reset {
+  &:first-child {
+    margin-top: 0;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .hr + &,
+  .gap + & {
+    margin-top: 0;
+  }
+}
+
+/* 섹션 타이틀 가로 배치 그룹 */
+.title-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+
+  .title {
+    color: var(--F01);
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  + .title-group {
+    margin-top: 3.2rem;
+  }
+
+  .label,
+  .h5 {
+    margin-bottom: 0;
+  }
+
+  .unit {
+    color: var(--F04);
+    font-size: 1.3rem;
+  }
+}
+
+/* H1 */
+.h1 {
+  margin-bottom: 0.9rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 2.8rem;
+  line-height: 1.4;
+  word-break: break-word;
+
+  @include heading-edge-reset;
+}
+
+/* H2 */
+.h2 {
+  margin-bottom: 1.2rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 2.2rem;
+  line-height: 1.3;
+  word-break: break-word;
+
+  @include heading-edge-reset;
+
+  .big-font & {
+    font-size: 2.5rem;
+  }
+}
+
+/* H3 */
+.h3 {
+  margin: 6rem 0 1.4rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 2rem;
+  line-height: 1.2;
+  word-break: break-word;
+
+  @include heading-edge-reset;
+
+  .big-font & {
+    font-size: 2.1rem;
+  }
+}
+
+/* H4 */
+.h4 {
+  margin: 6rem 0 1.4rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  word-break: break-word;
+
+  @include heading-edge-reset;
+
+  .h2 + &,
+  .h2-group + &,
+  .h3 + &,
+  .h3-group + &,
+  .messages + & {
+    margin-top: 0;
+  }
+
+  .big-font & {
+    font-size: 1.8rem;
+  }
+}
+
+/* H5 */
+.h5 {
+  margin: 2.6rem 0 1.4rem;
+  padding: 0;
+  color: var(--font1);
+  font-weight: bold;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  word-break: break-word;
+
+  @include heading-edge-reset;
+
+  .h4 + &,
+  .h4-group + &,
+  .messages + & {
+    margin-top: 0;
+  }
+
+  .big-font & {
+    font-size: 1.7rem;
+  }
+}
+
+/* H6 */
+.h6 {
+  margin: 6rem 0 1.4rem;
+  padding: 0;
+  color: var(--font4);
+  font-weight: normal;
+  font-size: 1.4rem;
+  word-break: break-word;
+
+  @include heading-edge-reset;
+
+  .messages + & {
+    margin-top: 0;
+  }
+
+  .big-font & {
+    color: var(--font3);
+    font-size: 1.5rem;
+  }
+}
+
+/* 문단 */
+.p {
+  margin: 1.4rem 0;
+  padding: 0;
+  color: var(--font2);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.mt-20 {
+  margin-top: 2rem;
+}
+/* ==========================================
+   5. 독립형 아이콘 버튼
+   ========================================== */
+.icon-button {
+  display: inline-flex;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 2.4rem 2.4rem;
+
+  + .icon-button {
+    margin-left: 1.5rem;
+  }
+
+  &.-calendar {
+    background-image: url("../imgs/ico/common/ico-calendar.png");
+  }
+
+  &.-search {
+    background-image: url("../imgs/ico/common/ico-search.png");
+  }
+
+  &.-filter {
+    background-image: url("../imgs/ico/common/ico-filter.png");
+  }
+
+  &.-select {
+    background-image: url("../imgs/ico/common/ico-select-arr.png");
+  }
+}

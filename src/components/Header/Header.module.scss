@@ -1,0 +1,56 @@
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-bottom: 1px solid #ccc;
+
+  /* 📱 화면 가로가 768px 이하로 줄어들었을 때 실행 */
+  @media (max-width: 768px) {
+  }
+}
+
+.nav {
+  list-style: none;
+  padding: 0 1rem; /* 브라우저 기본 여백 초기화 필수! */
+  margin: 0;
+  display: flex;
+  white-space: nowrap;
+  overflow-x: auto;
+  // scroll-behavior: smooth;
+  /* ✅ [추가] 아이폰(iOS)에서 스크롤을 부드럽고 가볍게 만들어주는 관성 스크롤 속성 */
+  // -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+  }
+}
+
+.menuItem {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  height: 90px;
+  box-sizing: border-box;
+}
+
+.menuLink {
+  text-decoration: none;
+  color: #333;
+  display: inline-block;
+  padding: 0.2rem 0;
+  font-size: 1.6rem;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  // React Router NavLink가 붙이는 .active 클래스
+  &:global(.active) {
+    color: #0000ff;
+  }
+}

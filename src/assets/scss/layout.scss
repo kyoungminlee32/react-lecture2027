@@ -1,0 +1,149 @@
+/* 컨테이너, 그리드/플렉스 배치 공통 레이아웃 스타일 */
+
+.page {
+  height: 100vh;
+  width: 100%;
+  color: var(--font1);
+
+  &.-no-header {
+    .container {
+      padding-top: 5rem;
+    }
+  }
+
+  .header {
+    display: flex;
+    height: 5rem;
+
+    /* ios 대응 */
+    .funcs {
+      display: flex;
+      position: absolute;
+      top: 50%;
+      transform: translate3d(0, 0, 0);
+      margin-top: -1.2rem;
+
+      * {
+        transform: translate3d(0, 0, 0);
+      }
+
+      &:first-child {
+        left: var(--in);
+      }
+
+      &:last-child {
+        right: var(--in);
+      }
+    }
+
+    .func {
+      + .func {
+        margin-left: 1.2rem;
+      }
+
+      &.hide {
+        display: none;
+      }
+    }
+
+    .inner {
+      display: flex;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 200;
+      width: 100%;
+      height: 5rem;
+      padding: 0.5rem var(--in);
+      background-color: var(--bg-root);
+    }
+
+    .title {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      max-width: calc(100% - 18rem);
+      color: var(--font1);
+      font-weight: bold;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      text-align: left;
+      transform: translate(-50%, -50%);
+      letter-spacing: -0.1rem;
+    }
+  }
+
+  .container {
+    height: 100%;
+  }
+
+  .contents {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    height: calc(100vh - 5rem);
+  }
+
+  .content {
+    padding: 2.4rem var(--in) 6rem;
+    position: relative;
+
+    &:last-of-type {
+      padding-bottom: 6rem;
+    }
+
+    &.-wide {
+      padding: 0 0 6rem;
+    }
+
+    &.-full {
+      height: 100%;
+      padding: 0;
+    }
+
+    &.-middle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+
+  .sticker {
+    margin-top: auto;
+    padding: 0 var(--in) 5rem;
+  }
+
+  .fixer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: var(--bg-root);
+
+    .buttons:not(.-half) {
+      display: flex;
+      flex-wrap: nowrap;
+
+      > .button {
+        &:nth-child(1) {
+          flex-basis: calc(34% - 0.6rem);
+
+          &:nth-last-child(1) {
+            flex-basis: calc(100% - 0.6rem);
+          }
+        }
+
+        &:nth-child(2) {
+          flex-basis: calc(66% - 0.6rem);
+        }
+      }
+    }
+  }
+
+  .buffer {
+    flex: 0 0 auto;
+  }
+}

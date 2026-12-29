@@ -1,0 +1,25 @@
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  box-sizing: border-box; // width: 100% + padding: 2rem 가로 넘침 방지
+  color: #fff;
+  padding: 2rem;
+  background-color: #333;
+  min-height: 8rem;
+}
+
+.footerText {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.socialMediaLink {
+  text-decoration: none;
+  color: #fff;
+  margin-right: 1rem;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

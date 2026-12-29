@@ -1,0 +1,225 @@
+/* 표 */
+.table {
+  margin: 1.1rem 0 0.6rem;
+  border-top: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line2);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  table {
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 0;
+    empty-cells: show;
+    width: 100%;
+  }
+
+  thead {
+    text-align: center;
+
+    th {
+      padding: 1.5rem 1rem;
+      border-bottom: 1px solid var(--line2);
+      background-color: var(--bg1);
+      color: var(--font3);
+      font-weight: normal;
+      line-height: 1.4;
+
+      + th {
+        border-left: 1px solid var(--line2);
+      }
+
+      &[rowspan]:not(:last-child) {
+        border-right: 1px solid var(--line2);
+      }
+    }
+  }
+
+  tbody {
+    text-align: center;
+
+    th {
+      padding: 1.4rem 1rem;
+      background-color: var(--bg1);
+      color: var(--font3);
+      font-weight: normal;
+      line-height: 1.4;
+
+      + th,
+      + td {
+        border-left: 1px solid var(--line2);
+      }
+
+      &[rowspan] {
+        border-right: 1px solid var(--line2);
+      }
+    }
+
+    td {
+      padding: 1.4rem 0.8rem;
+      color: var(--font1);
+      line-height: 1.4;
+
+      + td {
+        border-left: 1px solid var(--line2);
+      }
+
+      &[rowspan]:not(:last-child) {
+        border-right: 1px solid var(--line2);
+      }
+    }
+
+    tr + tr {
+      th,
+      td {
+        border-top: 1px solid var(--line2);
+      }
+    }
+  }
+
+  &.-sm {
+    tbody td {
+      padding-left: 0.4rem !important;
+      padding-right: 0.4rem !important;
+      word-break: break-all;
+    }
+  }
+
+  &.-x {
+    > table > tbody > tr {
+      > th {
+        padding-right: 1rem;
+        padding-left: 1rem;
+        text-align: center;
+      }
+
+      > td {
+        padding-right: 1rem;
+        padding-left: 1rem;
+        text-align: left;
+      }
+    }
+  }
+}
+
+.scroll-table {
+  -webkit-overflow-scrolling: touch;
+  margin: 1.1rem 0 0.6rem;
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  thead th,
+  tbody th,
+  tbody td {
+    min-width: 10rem;
+  }
+
+  &.-expand {
+    margin-right: var(--out);
+    margin-left: var(--out);
+  }
+
+  &.-sm {
+    thead th,
+    tbody th,
+    tbody td {
+      min-width: calc((100vw - var(--in) * 2) / 4);
+    }
+  }
+
+  &.-md {
+    thead th,
+    tbody th,
+    tbody td {
+      min-width: calc((100vw - var(--in) * 2) / 3);
+    }
+  }
+
+  &.-lg {
+    thead th,
+    tbody th,
+    tbody td {
+      min-width: calc((100vw - var(--in) * 2) / 2);
+    }
+  }
+
+  &.-x {
+    overflow-x: auto;
+    margin: 1.6rem var(--out);
+    transform: translate3d(0, 0, 0);
+
+    .table {
+      display: inline-block;
+      margin: 0 var(--in);
+      vertical-align: top;
+    }
+
+    table {
+      table-layout: auto;
+    }
+
+    &.-fixed {
+      margin: 1.6rem var(--out) 0.8rem 0;
+
+      .table {
+        margin-left: 0;
+      }
+
+      tbody th {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+
+        &::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          right: -1px;
+          height: 100%;
+          border-right: 1px solid var(--table-line2);
+        }
+
+        + td {
+          border-left: 0;
+        }
+      }
+    }
+  }
+
+  &.-y {
+    .table {
+      overflow-y: auto;
+    }
+
+    &.-fixed thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        right: 0;
+        width: 100%;
+        border-bottom: 1px solid var(--table-line2);
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+input,
+textarea {
+  background-color: var(--input-bg, #ffffff);
+  color: var(--input-text, #121212);
+  border: 1px solid var(--input-border, #e6e6e6);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+
+  &::placeholder {
+    color: var(--input-placeholder, #929292);
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-color: var(--input-border-focus, var(--point));
+    box-shadow: 0 0 0 2px
+      color-mix(
+        in srgb,
+        var(--input-border-focus, var(--point)) 18%,
+        transparent
+      );
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background-color: var(--input-disabled-bg, #f6f6f6);
+    color: var(--input-disabled-text, #909090);
+    cursor: not-allowed;
+  }
+
+  &.is-error,
+  &[aria-invalid="true"] {
+    border-color: var(--input-error-border, #ec0c0c);
+    background-color: var(--input-error-bg, #ffb2b2);
+  }
+}

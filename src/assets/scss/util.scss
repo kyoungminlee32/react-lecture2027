@@ -1,0 +1,154 @@
+/* ==========================================
+   1. 여백 (Margin Top / Bottom)
+   ========================================== */
+$margin-sizes: (0, 10, 16, 20, 30, 40, 50, 60);
+
+@each $size in $margin-sizes {
+  .mt-#{$size} {
+    margin-top: if($size == 0, 0, #{$size * 0.1}rem) !important;
+  }
+}
+
+$margin-bottom-sizes: (0, 10, 20, 30, 40, 50, 60);
+
+@each $size in $margin-bottom-sizes {
+  .mb-#{$size} {
+    margin-bottom: if($size == 0, 0, #{$size * 0.1}rem) !important;
+  }
+}
+
+/* ==========================================
+   2. 정렬·배치 (Alignment & Flex)
+   ========================================== */
+.left {
+  text-align: left !important;
+}
+.center {
+  text-align: center !important;
+}
+.right {
+  text-align: right !important;
+}
+
+.justify-start {
+  justify-content: start !important;
+}
+.justify-center {
+  justify-content: center !important;
+}
+.justify-end {
+  justify-content: end !important;
+}
+.space-between {
+  justify-content: space-between !important;
+}
+.align-middle {
+  align-items: center !important;
+}
+
+/* ==========================================
+   3. 타이포그래피·말줄임 (Typography & Ellipsis)
+   ========================================== */
+.normal {
+  font-weight: normal !important;
+}
+.bold {
+  font-weight: bold !important;
+}
+.number {
+  font-weight: 500;
+}
+.underline {
+  text-decoration: underline !important;
+}
+.letter-tighter {
+  letter-spacing: -0.05em !important;
+}
+.line-height-0 {
+  line-height: 0;
+}
+.ellipsis {
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+/* ==========================================
+   4. 보더 제거 (Border Reset)
+   ========================================== */
+.b-none {
+  border: none !important;
+}
+.bt-none {
+  border-top: none !important;
+}
+.br-none {
+  border-right: none !important;
+}
+.bb-none {
+  border-bottom: none !important;
+}
+.bl-none {
+  border-left: none !important;
+}
+.bx-none {
+  border-right: none !important;
+  border-left: none !important;
+}
+.by-none {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* ==========================================
+   5. 색상 (Text & Background Colors)
+   ========================================== */
+$text-colors: (
+  "blue": var(--blue),
+  "red": var(--red),
+  "red2": var(--FR3),
+  "point": var(--P15),
+  "fc-1": var(--font1),
+  "fc-2": var(--font2),
+  "fc-3": var(--font3),
+  "fc-4": var(--font4),
+  "fc-5": var(--font5),
+);
+
+@each $name, $var in $text-colors {
+  .#{$name} {
+    color: $var !important;
+  }
+}
+
+$bg-colors: (
+  "bg-1": var(--bg1),
+  "dimmed1": var(--dimmed1),
+  "dimmed2": var(--dimmed2),
+  "dimmed3": var(--dimmed3),
+);
+
+@each $name, $var in $bg-colors {
+  .#{$name} {
+    background-color: $var !important;
+  }
+}
+
+/* ==========================================
+   6. 인터랙션·접근성 (Interaction & A11y)
+   ========================================== */
+.clicked {
+  pointer-events: none !important;
+}
+
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
