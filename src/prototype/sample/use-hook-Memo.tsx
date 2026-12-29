@@ -10,7 +10,7 @@ const hardCalculate = (number: number) => {
 
 const easyCalculate = (number: number) => {
   console.log("쉬운계산");
-  return number + 10000;
+  return number + 1;
 };
 
 export const UseHookMemo = () => {

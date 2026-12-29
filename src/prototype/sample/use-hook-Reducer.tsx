@@ -105,7 +105,7 @@ export const UseHookReducer = () => {
           dispatchMoney({ type: ACTION_TYPES.withdraw, payload: number });
         }}
       >
-        출금금
+        출금
       </button>
 
       <h1>출석부</h1>
